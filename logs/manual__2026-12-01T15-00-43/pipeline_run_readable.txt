@@ -1,0 +1,82 @@
+DAG yahoo_finance_pipeline, run manual__2026-12-01T15:00:43 (state: success)
+Readable copy of the 3 Airflow task logs in this folder (times in UTC).
+
+===== task scrape_stocks =====
+15:00:47 INFO    task: Worker startup parse complete
+15:00:47 INFO    airflow.task: STEP 1/3: scraping Yahoo Finance with Playwright
+15:00:49 INFO    scraper: [most-active] Opening page 1: https://finance.yahoo.com/markets/stocks/most-active/?start=0&count=100
+15:00:56 INFO    scraper: [most-active] Page 1: got 35 rows
+15:00:56 INFO    scraper: [most-active] Opening page 2: https://finance.yahoo.com/markets/stocks/most-active/?start=100&count=100
+15:01:12 WARNING scraper: [most-active] No table on page 2, next category
+15:01:12 INFO    scraper: Rows so far: 35
+15:01:12 INFO    scraper: [gainers] Opening page 1: https://finance.yahoo.com/markets/stocks/gainers/?start=0&count=100
+15:01:22 INFO    scraper: [gainers] Page 1: got 100 rows
+15:01:22 INFO    scraper: [gainers] Opening page 2: https://finance.yahoo.com/markets/stocks/gainers/?start=100&count=100
+15:01:39 WARNING scraper: [gainers] No table on page 2, next category
+15:01:39 INFO    scraper: Rows so far: 135
+15:01:39 INFO    scraper: [52-week-gainers] Opening page 1: https://finance.yahoo.com/markets/stocks/52-week-gainers/?start=0&count=100
+15:01:47 INFO    scraper: [52-week-gainers] Page 1: got 100 rows
+15:01:47 INFO    scraper: [52-week-gainers] Opening page 2: https://finance.yahoo.com/markets/stocks/52-week-gainers/?start=100&count=100
+15:01:54 INFO    scraper: [52-week-gainers] Page 2: got 100 rows
+15:01:54 INFO    scraper: [52-week-gainers] Opening page 3: https://finance.yahoo.com/markets/stocks/52-week-gainers/?start=200&count=100
+15:01:59 INFO    scraper: [52-week-gainers] Page 3: got 100 rows
+15:01:59 INFO    scraper: [52-week-gainers] Opening page 4: https://finance.yahoo.com/markets/stocks/52-week-gainers/?start=300&count=100
+15:02:05 INFO    scraper: [52-week-gainers] Page 4: got 100 rows
+15:02:05 INFO    scraper: Rows so far: 532
+15:02:05 INFO    scraper: [52-week-losers] Opening page 1: https://finance.yahoo.com/markets/stocks/52-week-losers/?start=0&count=100
+15:02:09 INFO    scraper: [52-week-losers] Page 1: got 100 rows
+15:02:09 INFO    scraper: [52-week-losers] Opening page 2: https://finance.yahoo.com/markets/stocks/52-week-losers/?start=100&count=100
+15:02:14 INFO    scraper: [52-week-losers] Page 2: got 100 rows
+15:02:14 INFO    scraper: [52-week-losers] Opening page 3: https://finance.yahoo.com/markets/stocks/52-week-losers/?start=200&count=100
+15:02:20 INFO    scraper: [52-week-losers] Page 3: got 100 rows
+15:02:20 INFO    scraper: [52-week-losers] Opening page 4: https://finance.yahoo.com/markets/stocks/52-week-losers/?start=300&count=100
+15:02:26 INFO    scraper: [52-week-losers] Page 4: got 100 rows
+15:02:26 INFO    scraper: Rows so far: 930
+15:02:26 INFO    scraper: Total rows scraped: 930
+15:02:26 INFO    scraper: Saved 930 rows to /Users/yxk/dcapfinalgit/DCaP_Final/data/raw_stocks.csv
+15:02:26 INFO    airflow.task: Scraping finished: 930 raw rows saved to data/raw_stocks.csv
+15:02:26 INFO    airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator: Done. Returned value was: 930
+15:02:26 INFO    task: Pushing xcom
+
+===== task clean_stocks =====
+15:02:27 INFO    task: Worker startup parse complete
+15:02:28 INFO    airflow.task: STEP 2/3: cleaning the raw data
+15:02:28 INFO    cleaner: Reading /Users/yxk/dcapfinalgit/DCaP_Final/data/raw_stocks.csv
+15:02:28 INFO    cleaner: Rows dropped (no symbol/price): 0
+15:02:28 INFO    cleaner: Rows dropped (failed sanity checks): 0
+15:02:28 INFO    cleaner: Exact duplicate rows removed: 0
+15:02:28 INFO    cleaner: Rows before: 930, rows after: 826
+15:02:28 INFO    cleaner: Missing values per column:
+pe_ratio    198
+15:02:28 INFO    cleaner: Saved 826 clean rows to /Users/yxk/dcapfinalgit/DCaP_Final/data/clean_stocks.csv
+15:02:28 INFO    airflow.task: Cleaning finished: 826 clean rows saved to data/clean_stocks.csv
+15:02:28 INFO    airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator: Done. Returned value was: 826
+15:02:28 INFO    task: Pushing xcom
+
+===== task load_to_sqlite =====
+15:02:30 INFO    task: Worker startup parse complete
+15:02:30 INFO    airflow.task: STEP 3/3: loading the clean data into SQLite
+15:02:30 INFO    loader: Read 826 rows from /Users/yxk/dcapfinalgit/DCaP_Final/data/clean_stocks.csv
+15:02:30 INFO    loader: Table 'stocks' is ready
+15:02:30 INFO    loader: Deleted 782 old rows, inserted 826 new rows
+15:02:30 INFO    loader: Rows in table 'stocks': 826
+15:02:30 INFO    loader:   52-week-gainers: 361 rows
+15:02:30 INFO    loader:   52-week-gainers;gainers: 28 rows
+15:02:30 INFO    loader:   52-week-gainers;gainers;most-active: 3 rows
+15:02:30 INFO    loader:   52-week-gainers;most-active: 5 rows
+15:02:30 INFO    loader:   52-week-losers: 347 rows
+15:02:30 INFO    loader:   52-week-losers;gainers: 33 rows
+15:02:30 INFO    loader:   52-week-losers;gainers;most-active: 13 rows
+15:02:30 INFO    loader:   52-week-losers;most-active: 5 rows
+15:02:30 INFO    loader:   gainers: 22 rows
+15:02:30 INFO    loader:   gainers;most-active: 1 rows
+15:02:30 INFO    loader:   most-active: 8 rows
+15:02:30 INFO    loader:   sample: ('NVDA', 'NVIDIA Corporation', 156.51, 2.6, '52-week-losers;gainers;most-active')
+15:02:30 INFO    loader:   sample: ('GOOGL', 'Alphabet Inc.', 298.46, 1.12, 'most-active')
+15:02:30 INFO    loader:   sample: ('AMZN', 'Amazon.com, Inc.', 256.51, -0.86, 'most-active')
+15:02:30 INFO    loader:   sample: ('SPCX', 'Space Exploration Technologies Corp.', 139.37, 1.05, '52-week-losers;most-active')
+15:02:30 INFO    loader:   sample: ('TSLA', 'Tesla, Inc.', 419.92, 1.5, 'most-active')
+15:02:30 INFO    airflow.task: Loading finished: 826 rows in table 'stocks' (data/output.db)
+15:02:30 INFO    airflow.task: PIPELINE SUCCESS: scrape -> clean -> load all done
+15:02:30 INFO    airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator: Done. Returned value was: 826
+15:02:30 INFO    task: Pushing xcom
